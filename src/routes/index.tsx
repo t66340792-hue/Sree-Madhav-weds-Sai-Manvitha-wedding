@@ -107,40 +107,23 @@ function Index() {
         {/* 1b. Groom & Bride Details Boxes */}
         <SectionCoupleBoxes />
 
-        {/* 2. Event Videos 2v & 3v */}
-        {weddingData.events.slice(0, 2).map((event) => (
-          <WeddingEventVideoSection
-            key={event.id}
-            id={event.id}
-            videoSrc={event.videoSrc}
-            title={event.title}
-            date={event.date}
-            time={event.time}
-            venueName={event.venueName}
-            venueAddress={event.venueAddress}
-            mapUrl={event.mapUrl}
-            note={event.note}
-            badgeColor={event.badgeColor}
-          />
-        ))}
-
-        {/* 3. Wedding Countdown with Scratch Card & Blast Animation (between 3v and 4v) */}
+        {/* 3. Wedding Countdown with Scratch Card & Blast Animation */}
         <SectionWeddingCountdown />
 
         {/* 4. Event Video 4v */}
-        {weddingData.events[2] && (
+        {weddingData.events[0] && (
           <WeddingEventVideoSection
-            key={weddingData.events[2].id}
-            id={weddingData.events[2].id}
-            videoSrc={weddingData.events[2].videoSrc}
-            title={weddingData.events[2].title}
-            date={weddingData.events[2].date}
-            time={weddingData.events[2].time}
-            venueName={weddingData.events[2].venueName}
-            venueAddress={weddingData.events[2].venueAddress}
-            mapUrl={weddingData.events[2].mapUrl}
-            note={weddingData.events[2].note}
-            badgeColor={weddingData.events[2].badgeColor}
+            key={weddingData.events[0].id}
+            id={weddingData.events[0].id}
+            videoSrc={weddingData.events[0].videoSrc}
+            title={weddingData.events[0].title}
+            date={weddingData.events[0].date}
+            time={weddingData.events[0].time}
+            venueName={weddingData.events[0].venueName}
+            venueAddress={weddingData.events[0].venueAddress}
+            mapUrl={weddingData.events[0].mapUrl}
+            note={weddingData.events[0].note}
+            badgeColor={weddingData.events[0].badgeColor}
           />
         )}
 
@@ -148,19 +131,19 @@ function Index() {
         <SectionVenues />
 
         {/* 5. Event Video 5v with interactive Guest RSVP Form (6-vid and 7-vid ignored) */}
-        {weddingData.events[3] && (
+        {weddingData.events[1] && (
           <WeddingEventVideoSection
-            key={weddingData.events[3].id}
-            id={weddingData.events[3].id}
-            videoSrc={weddingData.events[3].videoSrc}
-            title={weddingData.events[3].title}
-            date={weddingData.events[3].date}
-            time={weddingData.events[3].time}
-            venueName={weddingData.events[3].venueName}
-            venueAddress={weddingData.events[3].venueAddress}
-            mapUrl={weddingData.events[3].mapUrl}
-            note={weddingData.events[3].note}
-            badgeColor={weddingData.events[3].badgeColor}
+            key={weddingData.events[1].id}
+            id={weddingData.events[1].id}
+            videoSrc={weddingData.events[1].videoSrc}
+            title={weddingData.events[1].title}
+            date={weddingData.events[1].date}
+            time={weddingData.events[1].time}
+            venueName={weddingData.events[1].venueName}
+            venueAddress={weddingData.events[1].venueAddress}
+            mapUrl={weddingData.events[1].mapUrl}
+            note={weddingData.events[1].note}
+            badgeColor={weddingData.events[1].badgeColor}
           >
             <GuestRSVPForm />
           </WeddingEventVideoSection>

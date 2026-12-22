@@ -27,36 +27,8 @@ export const weddingData = {
   // Background Music
   musicUrl: "/music.mp3",
 
-  // All Sequential Wedding Events (2v through 5v)
+  // All Sequential Wedding Events (4v through 5v)
   events: [
-    {
-      id: "sukhmani",
-      videoIndex: 2,
-      videoSrc: "/2v.mp4",
-      title: "Sukhmani Sahib Path",
-      date: "Sunday, 6th December 2026",
-      shortDate: "6th December 2026",
-      time: "11:30 AM Onwards",
-      note: "Followed by Lunch",
-      venueName: "Shyam Niwas",
-      venueAddress: "B1/257, UGF, Paschim Vihar, New Delhi – 110063",
-      mapUrl: "https://maps.app.goo.gl/nsqVLxTicH9wa7Ma6?g_st=ac",
-      badgeColor: "from-amber-500/20 to-amber-700/30",
-    },
-    {
-      id: "sagan",
-      videoIndex: 3,
-      videoSrc: "/3v.mp4",
-      title: "Sagan Ceremony",
-      date: "Wednesday, 9th December 2026",
-      shortDate: "9th December 2026",
-      time: "7:30 PM Onwards",
-      note: "An evening of royal traditions & celebrations",
-      venueName: "The Mahanta Boutique Hotel & Resort",
-      venueAddress: "Opposite PNB Zonal Branch, Partapur, Meerut",
-      mapUrl: "https://maps.app.goo.gl/nsqVLxTicH9wa7Ma6?g_st=ac",
-      badgeColor: "from-yellow-500/20 to-amber-600/30",
-    },
     {
       id: "cocktail",
       videoIndex: 4,
@@ -112,8 +84,6 @@ export const weddingData = {
 /** Navigation anchors */
 export const navSections = [
   { id: "home", label: "Opening" },
-  { id: "sukhmani", label: "Event 2" },
-  { id: "sagan", label: "Event 3" },
   { id: "countdown", label: "Countdown" },
   { id: "cocktail", label: "Event 4" },
   { id: "haldi", label: "Event 5" },

@@ -3,22 +3,6 @@ import { weddingData } from "@/config/wedding";
 
 const venueList = [
   {
-    title: "Cocktail",
-    dateTime: "Saturday, 20th February 2027 • 6:00 PM Onwards",
-    venue: "The Bliss Pavilion Hall",
-    address: "4381 US-377, Aubrey, TX 76227",
-    note: "Dinner Follows • Dress: Glam / Indo Western",
-    mapUrl: weddingData.mainMapUrl,
-  },
-  {
-    title: "Haldi & Pellikoduku",
-    dateTime: "Sunday, 21st February 2027 • 8:30 AM & 11:10 AM",
-    venue: "The Bliss Ranch House",
-    address: "4381 US-377, Aubrey, TX 76227",
-    note: "Lunch Follows",
-    mapUrl: weddingData.mainMapUrl,
-  },
-  {
     title: "Muhurtham",
     dateTime: "Tuesday, 24th February 2027 • 11:40 AM Onwards",
     venue: "The Bliss Signature Hall",
@@ -40,7 +24,7 @@ export function SectionVenues() {
           Where to Find Us
         </span>
         <h2 className="font-script text-5xl sm:text-6xl text-[#8B1E2B] leading-none">
-          Venues
+          Venue
         </h2>
         <div className="flex items-center justify-center gap-3 mt-4">
           <div className="h-[1px] w-16 sm:w-24 bg-[#C89B3C]/60" />

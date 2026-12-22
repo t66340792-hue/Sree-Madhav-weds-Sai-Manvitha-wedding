@@ -219,7 +219,12 @@ export async function createRSVP(data: {
 }): Promise<RSVPRecord> {
   const trimmedName = data.guestName.trim();
   const accompanying = Math.max(0, Math.floor(Number(data.accompanyingGuests) || 0));
-  const cleanEvents = data.response === "attending" ? (data.events || []) : [];
+  const cleanEvents =
+    data.response === "attending"
+      ? data.events && data.events.length > 0
+        ? data.events
+        : ["Muhurtham"]
+      : [];
   const supabase = await getDbClient();
 
   if (supabase) {
@@ -414,8 +419,6 @@ export function computeRSVPStats(records: RSVPRecord[]): RSVPStats {
   let declining = 0;
   let totalConfirmedAttendees = 0;
   const eventCounts: Record<string, number> = {
-    Cocktail: 0,
-    "Haldi & Pellikoduku": 0,
     Muhurtham: 0,
   };
 

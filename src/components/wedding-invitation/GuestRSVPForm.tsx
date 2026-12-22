@@ -2,14 +2,14 @@ import { useState } from "react";
 import { submitRSVP } from "@/services/actions";
 import { CheckCircle2, ChevronDown, ChevronUp, Loader2, Sparkles } from "lucide-react";
 
-const RSVP_EVENTS = ["Cocktail", "Haldi & Pellikoduku", "Muhurtham"] as const;
+const RSVP_EVENTS = ["Muhurtham"] as const;
 
 export function GuestRSVPForm() {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [guestName, setGuestName] = useState("");
   const [contactInfo, setContactInfo] = useState("");
   const [response, setResponse] = useState<"attending" | "declined">("attending");
-  const [selectedEvents, setSelectedEvents] = useState<string[]>([]);
+  const [selectedEvents, setSelectedEvents] = useState<string[]>(["Muhurtham"]);
   const [accompanyingGuests, setAccompanyingGuests] = useState(0);
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -31,10 +31,12 @@ export function GuestRSVPForm() {
       return;
     }
 
-    if (response === "attending" && selectedEvents.length === 0) {
-      setError("Please select at least one event you plan to attend.");
-      return;
-    }
+    const eventsToSend =
+      response === "attending"
+        ? selectedEvents.length > 0
+          ? selectedEvents
+          : ["Muhurtham"]
+        : [];
 
     setIsSubmitting(true);
     try {
@@ -44,7 +46,7 @@ export function GuestRSVPForm() {
           guestName: guestName.trim(),
           response,
           accompanyingGuests: response === "attending" ? accompanyingGuests : 0,
-          events: response === "attending" ? selectedEvents : [],
+          events: eventsToSend,
           contactInfo: formattedUsPhone,
           message: message.trim() || undefined,
         },
@@ -118,7 +120,7 @@ export function GuestRSVPForm() {
                 setConfirmation(null);
                 setGuestName("");
                 setContactInfo("");
-                setSelectedEvents([]);
+                setSelectedEvents(["Muhurtham"]);
                 setAccompanyingGuests(0);
                 setMessage("");
               }}
@@ -192,7 +194,7 @@ export function GuestRSVPForm() {
                 <span className="text-[10px] font-serif uppercase tracking-wider text-[#7A1C24] font-semibold">
                   Events Attending *
                 </span>
-                <div className="grid grid-cols-3 gap-1">
+                <div className="grid grid-cols-1 gap-1">
                   {RSVP_EVENTS.map((ev) => {
                     const checked = selectedEvents.includes(ev);
                     return (

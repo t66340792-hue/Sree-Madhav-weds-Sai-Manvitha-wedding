@@ -325,8 +325,8 @@ function AdminDashboardPage() {
         </div>
 
         {/* ── Per-Event Headcount Summary ──────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-          {["Cocktail", "Haldi & Pellikoduku", "Muhurtham"].map((ev) => {
+        <div className="grid grid-cols-1 gap-3 mb-6">
+          {["Muhurtham"].map((ev) => {
             const count = stats.eventCounts?.[ev] ?? 0;
             const isSelected = eventFilter === ev;
             return (
@@ -406,8 +406,6 @@ function AdminDashboardPage() {
               className="bg-white/85 border border-[#C89B3C]/60 rounded-xl px-3 py-2 text-xs uppercase tracking-wider text-[#3b2314] font-semibold focus:outline-none cursor-pointer"
             >
               <option value="all">All Events</option>
-              <option value="Cocktail">Cocktail</option>
-              <option value="Haldi & Pellikoduku">Haldi &amp; Pellikoduku</option>
               <option value="Muhurtham">Muhurtham</option>
             </select>
 
